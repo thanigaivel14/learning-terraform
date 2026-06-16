@@ -1,0 +1,4 @@
+for_each ==>
+1.it will iterate set and object 
+2.in main.tf if we create a resource using "for_each"  to create a resource and with the created resource of we create another resource that resource also inheriate the same key and the value will be entire object that is
+see the folder "vpc-peering" 
