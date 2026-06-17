@@ -2,3 +2,46 @@ for_each ==>
 1.it will iterate set and object 
 2.in main.tf if we create a resource using "for_each"  to create a resource and with the created resource of we create another resource that resource also inheriate the same key and the value will be entire object that is
 see the folder "vpc-peering" 
+
+
+
+Elastic Beanstalk Application
+  -> A logical container/namespace in AWS, NOT a running thing.
+  -> It does not store code itself, it's just a named folder that
+     groups together Application Versions and Environments.
+
+Elastic Beanstalk Application Version
+  -> Lives inside an Application, like an item in that folder.
+  -> Represents ONE snapshot/release of the SAME app's code over time
+     (like a Git tag: v1.0, v1.1, v2.0 — NOT different components).
+  -> Does not contain the code itself.
+  -> It's a pointer: an S3 bucket + object key, telling EB
+     "the zip for this version lives here."
+
+Example:
+myapp (Application)
+  |-- v1.0 (Application Version) -> points to s3://bucket/app-v1.zip
+  |-- v1.1 (Application Version) -> points to s3://bucket/app-v1.1.zip
+  +-- v2.0 (Application Version) -> points to s3://bucket/app-v2.zip
+ 
+
+ Elastic Beanstalk Environments
+ ->this is where the exection takesa place 
+ -> if we create or run this in terraform. the terrafrom will tell aws to create some resources to run the Application
+
+You
+ │
+ │ "Deploy my application"
+ ▼
+Elastic Beanstalk (Manager)
+ │
+ ├── Creates EC2 the OS will be the one which is mentioned in the "solution_stack_name"
+ ├── Creates Load Balancer 
+ ├── Creates Auto Scaling Group
+ ├── Creates Security Groups
+ ├── Configures IAM
+ ├── Downloads app from S3
+ └── Starts your application
+
+ after creating the ec2 instance the application will be Downloads from the s3 bucket and the depency package will be download according to the requriement
+ if it is node app. it will auto run ->"npm install,npm run"
