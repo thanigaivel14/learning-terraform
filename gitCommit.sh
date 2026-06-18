@@ -1,7 +1,5 @@
 #!/bash/sh
 var message=$1
-git add.
-
 if [-z "message" ]; then
   message="commiting updated version"
 fi
