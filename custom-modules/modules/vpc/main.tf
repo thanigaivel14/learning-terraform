@@ -57,3 +57,8 @@ resource "aws_route_table_association" "rt-association" {
 }
 
 //ec2 
+resource "aws_instance" "demo1" {
+  ami = data.aws_ami.ubuntu.id
+  instance_type = "t3.micro"
+
+}

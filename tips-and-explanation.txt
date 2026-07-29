@@ -45,3 +45,6 @@ Elastic Beanstalk (Manager)
 
  after creating the ec2 instance the application will be Downloads from the s3 bucket and the depency package will be download according to the requriement
  if it is node app. it will auto run ->"npm install,npm run"
+
+
+ 
